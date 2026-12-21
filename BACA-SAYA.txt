@@ -1,0 +1,24 @@
+HADIAH HARI IBU — "Ibu, Rumah Pertamaku"
+
+STRUKTUR
+index.html            isi dan teks website
+css/style.css         tampilan
+js/main.js            interaksi (musik, buku, taman, toples, kado)
+assets/img/           11 gambar (WebP; 4 ilustrasi sudah transparan)
+assets/audio/         melodi.mp3 (melodi asli buatan khusus)
+assets/fonts/         font (bisa dibuka tanpa internet)
+
+MENJALANKAN
+Klik dua kali index.html.
+
+YANG BISA DIGANTI
+- Nama anak : js/main.js, baris NAMA_ANAK = ''
+- Teks      : index.html (doa toples & pesan bunga ada di js/main.js)
+- Foto      : timpa file di assets/img/ dengan nama yang sama
+- Musik     : timpa assets/audio/melodi.mp3
+
+KIRIM KE IBU
+Paling aman dalam bentuk link: seret folder ini ke app.netlify.com/drop
+atau unggah ke GitHub Pages, lalu kirim link-nya lewat WhatsApp.
+File HTML yang dikirim langsung sebagai dokumen sering tidak bisa
+dibuka dengan benar di HP (terutama iPhone).

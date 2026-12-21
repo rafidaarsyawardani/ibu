@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100B09">
+<title>Ibu, Rumah Pertamaku — Selamat Hari Ibu</title>
+<meta property="og:title" content="Sebuah hadiah kecil untuk Ibu">
+<meta property="og:description" content="Ibu, Rumah Pertamaku · 22 Desember 2026">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+<canvas id="petals" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- PEMBUKA -->
+<div id="opening" role="dialog" aria-label="Hadiah untuk Ibu">
+  <div class="open-frame">
+    <p class="open-lead">Sebuah hadiah kecil,<br>untuk cinta yang begitu besar.</p>
+    <div class="envelope" id="openEnv">
+      <img class="env-art" src="assets/img/ilustrasi-bunga.webp" alt="Ilustrasi ibu menggendong anak sambil memegang bunga">
+      <div class="env-back"></div><div class="env-paper"><span>Untuk Ibu</span></div><div class="env-front"></div><div class="env-flap"></div>
+      <div class="seal"><span>♥</span></div>
+    </div>
+    <p class="open-for">“Untuk Ibu, perempuan yang menjadi rumah pertamaku.”</p>
+    <p class="date">22 Desember 2026</p>
+    <button class="btn" id="openBtn">Buka Hadiah untuk Ibu</button>
+    <p class="hint">Nyalakan suara, ya, Bu</p>
+  </div>
+</div>
+
+<button id="music" aria-label="Matikan musik" aria-pressed="false" hidden><span class="bars"><i></i><i></i><i></i></span><span id="musicText">Musik</span></button>
+<audio id="audio" src="assets/audio/melodi.mp3" loop preload="auto"></audio>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-photo reveal">
+    <img src="assets/img/pantai-hidung.webp" alt="Ibu dan putrinya saling menyentuhkan hidung di tepi pantai">
+  </div>
+  <div class="hero-copy">
+    <p class="eyebrow reveal">Selamat Hari Ibu</p>
+    <h1 class="reveal">Ibu,<br><em>Rumah Pertamaku.</em></h1>
+    <p class="lede reveal">Sebelum aku mengenal dunia,<br>aku sudah mengenal cinta.<br>Dan cinta itu bernama Ibu.</p>
+    <a href="#surat" class="scroll-cue reveal">Ada surat untuk Ibu<span></span></a>
+  </div>
+</section>
+
+<!-- SURAT -->
+<section id="surat">
+  <header class="head reveal"><h2>Surat untuk Ibu</h2><p>Sentuh segelnya pelan-pelan</p></header>
+  <div class="letter-stage reveal">
+    <button class="envelope big" id="letterEnv" aria-expanded="false" aria-controls="letter" aria-label="Buka surat untuk Ibu">
+      <span class="env-back"></span><span class="env-paper"><span>Teruntuk Ibu</span></span><span class="env-front"></span><span class="env-flap"></span>
+      <span class="seal"><span>♥</span></span>
+    </button>
+  </div>
+  <article class="letter paper" id="letter" hidden>
+    <p class="hand-title">Ibu sayang,</p>
+    <p>Aku sering bingung harus mulai dari mana kalau mau bicara serius sama Ibu. Di depan Ibu, kata-kataku suka hilang. Jadi aku tulis di sini saja, ya.</p>
+    <p>Aku bersyukur sekali jadi anak Ibu. Banyak hal yang dulu kuanggap biasa, seperti makanan yang sudah tersedia, baju yang sudah bersih, atau pertanyaan “sudah makan belum?”, sekarang aku tahu semua itu cara Ibu bilang sayang.</p>
+    <p>Terima kasih untuk tenaga yang Ibu habiskan, untuk keinginan yang mungkin Ibu tunda, dan untuk doa yang Ibu ucapkan diam-diam. Aku tidak melihat semuanya, tapi aku merasakan hasilnya.</p>
+    <p>Maafkan aku, Bu. Untuk nada bicaraku yang pernah meninggi, untuk jawaban yang singkat saat Ibu cuma ingin mengobrol, untuk pintu yang pernah kututup terlalu keras. Aku tidak pernah benar-benar ingin Ibu terluka.</p>
+    <p>Aku juga mulai mengerti: Ibu bukan orang yang tidak bisa capek. Ibu juga manusia. Ibu boleh sedih, boleh bilang tidak sanggup, boleh istirahat tanpa merasa bersalah.</p>
+    <p>Semoga Ibu selalu sehat, tidurnya nyenyak, hatinya tenang, dan lebih sering tertawa. Kasih Ibu tidak mungkin bisa kubayar lunas. Tapi izinkan aku mencicilnya, sedikit demi sedikit, seumur hidupku.</p>
+    <p class="sign">Peluk sayang,<br><span class="child">anakmu</span></p>
+  </article>
+</section>
+
+<!-- DIARY -->
+<section id="diary">
+  <header class="head reveal"><h2>Buku Kenangan</h2><p>Balik halamannya dengan tombol, ketukan, atau geser</p></header>
+  <div class="book-wrap reveal">
+    <div class="book closed" id="book" tabindex="0" aria-label="Buku The Story of Us. Gunakan panah kiri dan kanan.">
+      <button class="cover" id="cover">
+        <span class="cover-frame"></span><span class="orn">❦</span>
+        <span class="cover-title">The Story<br>of Us</span><span class="cover-sub">Ibu &amp; Aku</span>
+        <span class="orn">❦</span><span class="cover-hint">Ketuk untuk membuka</span><span class="ribbon"></span>
+      </button>
+      <div class="spread" id="spread" hidden>
+        <div class="slot left" id="slotL"></div><div class="slot right" id="slotR"></div><span class="ribbon"></span>
+      </div>
+    </div>
+    <div class="book-nav" id="bookNav" hidden>
+      <button class="btn ghost" id="prev">‹ Sebelumnya</button><span id="pageNo" aria-live="polite"></span><button class="btn ghost" id="next">Berikutnya ›</button>
+    </div>
+  </div>
+
+  <!-- Halaman buku: berpasangan (gambar, tulisan) -->
+  <template id="pages">
+    <div class="pg paper l1a"><p class="chap">Bab 1</p><img class="cut" src="assets/img/ilustrasi-bayi.webp" alt="Ilustrasi ibu mendekap bayinya"><p class="note">pelukan pertama</p></div>
+    <div class="pg paper l1b"><h3>Cinta Sebelum Aku Mengenal Dunia</h3><p class="hand">Aku tidak ingat pelukan pertama kita.</p><p class="hand">Tapi aku percaya, sejak saat itu ada seseorang yang rela terbangun berkali-kali hanya untuk memastikan aku masih bernapas dengan tenang.</p><blockquote>Ibu sudah mencintaiku jauh sebelum aku bisa membalasnya.</blockquote><span class="flower f1">✿</span></div>
+
+    <div class="pg paper l2a"><p class="chap">Bab 2</p><figure class="polaroid tilt-l"><span class="tape"></span><img src="assets/img/kepang.webp" alt="Ibu mengepang rambut putrinya di dermaga"><figcaption>sabar, sehelai demi sehelai</figcaption></figure></div>
+    <div class="pg paper lined l2b"><h3>Tangan yang Selalu Menjagaku</h3><ul class="hand"><li>Tangan yang merapikan rambutku.</li><li>Yang menempel di dahiku saat aku demam.</li><li>Yang menyiapkan bekal ketika langit masih gelap.</li><li>Yang menuntunku, lalu pelan-pelan belajar melepas.</li></ul><p class="note">Terima kasih untuk hal-hal kecil yang ternyata besar.</p></div>
+
+    <div class="pg paper l3a"><p class="chap">Bab 3</p><figure class="film"><img src="assets/img/pelukan-dewasa.webp" alt="Seorang putri dewasa memeluk ibunya sambil tersenyum"></figure></div>
+    <div class="pg paper l3b"><h3>Aku Tumbuh,<br>Ibu Tetap Menyayangiku</h3><p class="hand">Suaraku berubah, langkahku makin jauh, duniaku makin ramai.</p><p class="hand">Kadang aku merasa sudah tahu segalanya. Ibu tersenyum saja, lalu tetap menungguku pulang.</p><blockquote>Aku boleh berubah.<br>Sayang Ibu tidak.</blockquote></div>
+
+    <div class="pg paper l4a"><p class="chap">Bab 4</p><figure class="frame-gold"><img src="assets/img/wisuda.webp" alt="Ilustrasi perempuan berhijab merapikan toga wisudawati"></figure><p class="note">harapan: Ibu yang merapikan togaku</p></div>
+    <div class="pg paper l4b"><h3>Di Balik Langkahku, Ada Doa Ibu</h3><p class="hand">Setiap ujian, setiap pagi yang berat, setiap mimpi yang hampir kulepas: aku yakin namaku sedang Ibu sebut dalam doa.</p><p class="hand">Suatu hari nanti, aku ingin memakai toga dan mencari wajah Ibu lebih dulu.</p><p class="stamp">Untuk Ibu,<br>sebagian dari gelarku</p></div>
+
+    <div class="pg paper l5a"><p class="chap">Bab 5</p><figure class="arch"><img src="assets/img/kabah.webp" alt="Dua perempuan berpelukan memandang Ka'bah"></figure></div>
+    <div class="pg paper l5b"><h3>Mimpi yang Ingin Kuwujudkan Bersama Ibu</h3><p class="hand">Aku ingin berdiri di samping Ibu, memandang Ka'bah, dan melihat mata Ibu basah karena bahagia.</p><p class="hand">Belum sekarang. Tapi sudah kutitipkan pada Allah, dan akan kuusahakan.</p><p class="arab" lang="ar" dir="rtl">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ</p><p class="note">Aku penuhi panggilan-Mu, ya Allah.</p></div>
+
+    <div class="pg paper l6a"><p class="chap">Bab 6</p><figure class="polaroid tilt-r"><span class="tape"></span><img src="assets/img/pantai-peluk.webp" alt="Anak perempuan memeluk dan mencium ibunya di pantai"><figcaption>sebentar lagi, ya, jangan dilepas</figcaption></figure></div>
+    <div class="pg paper l6b"><h3>Jika Waktu Bisa Kupeluk</h3><p class="hand">Akan kutahan sore yang biasa-biasa saja: Ibu bercerita, aku mendengarkan, tidak ada yang buru-buru.</p><p class="hand">Waktu tidak bisa kusimpan. Jadi aku ingin lebih sering hadir.</p><div class="todo"><p>☐ makan bareng tanpa pegang HP</p><p>☐ jalan pagi berdua</p><p>☐ tanya cerita masa muda Ibu</p></div></div>
+
+    <div class="pg paper l7a"><p class="chap">Bab 7</p><img class="cut" src="assets/img/ilustrasi-pelukan.webp" alt="Ilustrasi ibu dan anak berpelukan dengan mata terpejam"><span class="flower f1">❀</span></div>
+    <div class="pg paper l7b"><h3>Selamanya,<br>Aku Anakmu</h3><p class="hand">Setinggi apa pun aku nanti, sejauh apa pun aku pergi, ada bagian dariku yang selalu ingin pulang dan bilang, “Bu, aku capek,” lalu merasa baik lagi.</p><blockquote>Halaman ini bukan akhir. Cerita kita masih kutunggu lanjutannya.</blockquote></div>
+  </template>
+</section>
+
+<!-- TAMAN -->
+<section id="taman">
+  <header class="head reveal"><h2>Taman Terima Kasih</h2><p>Sentuh setiap bunga untuk merangkai buket</p></header>
+  <div class="garden reveal" id="garden"></div>
+  <p class="bloom-msg" id="bloomMsg" aria-live="polite">Lima bunga, lima terima kasih.</p>
+  <div class="bouquet reveal" id="bouquet"><div class="stems" id="stems"></div><div class="bow"></div><p id="bouquetCount">Buket Ibu: 0 dari 5</p></div>
+  <p class="bouquet-done" id="bouquetDone" hidden>Buketnya sudah jadi, Bu.<br>Tidak akan layu, seperti terima kasihku.</p>
+</section>
+
+<!-- DREAM BOARD -->
+<section id="mimpi">
+  <header class="head reveal"><h2 class="quote">“Jika aku bisa memberikan dunia kepada Ibu, aku ingin memulainya dengan memberikan kebahagiaan.”</h2><p>Harapan yang ingin kuwujudkan</p></header>
+  <div class="board">
+    <figure class="pin reveal"><img src="assets/img/tatapan.webp" alt="Ibu menangkup pipi anaknya" loading="lazy"><figcaption><b>Melihat Ibu selalu sehat</b>Semoga langkah Ibu tetap ringan bertahun-tahun lagi.</figcaption></figure>
+    <figure class="pin reveal"><img src="assets/img/wisuda.webp" alt="Ilustrasi momen wisuda" loading="lazy"><figcaption><b>Membuat Ibu bangga</b>Saat aku berhasil dan wisuda, Ibu ada di barisan terdepan.</figcaption></figure>
+    <figure class="pin reveal"><img src="assets/img/kabah.webp" alt="Memandang Ka'bah bersama" loading="lazy"><figcaption><b>Beribadah di Tanah Suci</b>Bergandengan, berdoa di depan Ka'bah.</figcaption></figure>
+    <figure class="pin reveal"><img src="assets/img/pantai-peluk.webp" alt="Pelukan di tepi laut" loading="lazy"><figcaption><b>Hidup yang lebih tenang</b>Ibu tak perlu lagi memikul semuanya sendirian.</figcaption></figure>
+    <figure class="pin reveal"><img src="assets/img/kepang.webp" alt="Waktu berdua di dermaga" loading="lazy"><figcaption><b>Lebih banyak waktu bersama</b>Bukan sisa waktuku, tapi waktu yang sengaja kusediakan.</figcaption></figure>
+    <figure class="pin art reveal"><img src="assets/img/ilustrasi-cium.webp" alt="Ilustrasi anak mencium pipi ibunya" loading="lazy"><figcaption><b>Menjadi anak yang bisa diandalkan</b>Kalau Ibu butuh, namaku yang pertama Ibu panggil.</figcaption></figure>
+  </div>
+</section>
+
+<!-- TOPLES DOA -->
+<section id="doa">
+  <header class="head reveal"><h2>Toples Penuh Doa</h2><p>Sentuh toplesnya, ambil satu doa</p></header>
+  <button class="jar reveal" id="jar" aria-label="Ambil satu doa dari toples"><span class="lid"></span><span class="glass" id="glass"></span></button>
+  <div class="slip paper" id="slip" aria-live="polite">Ada banyak doa di dalam sini untuk Ibu.</div>
+  <div class="spiritual reveal">
+    <img src="assets/img/kabah.webp" alt="Ka'bah di Masjidil Haram" loading="lazy">
+    <div class="ayat">
+      <p class="eyebrow">Doa untuk kedua orang tua</p>
+      <p class="arab" lang="ar" dir="rtl">رَبِّ اغْفِرْ لِيْ وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِيْ صَغِيْرًا</p>
+      <p>“Ya Tuhanku, ampunilah aku dan kedua orang tuaku, dan sayangilah mereka sebagaimana mereka mendidikku sewaktu kecil.”</p>
+      <p class="src">Doa yang lazim diamalkan, merujuk QS. Al-Isra’: 24 dan QS. Nuh: 28</p>
+      <p class="arab" lang="ar" dir="rtl">رَبَّنَا اغْفِرْ لِيْ وَلِوَالِدَيَّ وَلِلْمُؤْمِنِيْنَ يَوْمَ يَقُوْمُ الْحِسَابُ</p>
+      <p>“Ya Tuhan kami, ampunilah aku, kedua orang tuaku, dan orang-orang mukmin pada hari diadakan perhitungan.”</p>
+      <p class="src">QS. Ibrahim: 41</p>
+    </div>
+  </div>
+</section>
+
+<!-- KATA TAK TERUCAP -->
+<section id="kata">
+  <header class="head reveal"><h2>Yang Sulit Kuucapkan</h2><p>Buka satu per satu, tidak usah terburu-buru</p></header>
+  <div class="words" id="words">
+    <button class="word reveal"><span class="w-front">Sebuah maaf</span><span class="w-back">Maaf, Bu, kalau terkadang aku terlalu sibuk mengejar duniaku sampai lupa bahwa Ibu juga ingin ditemani.</span></button>
+    <button class="word reveal"><span class="w-front">Untuk lelahmu</span><span class="w-back">Ibu tidak harus selalu terlihat kuat. Ibu juga boleh lelah dan beristirahat.</span></button>
+    <button class="word reveal"><span class="w-front">Sebuah pengakuan</span><span class="w-back">Aku mungkin sudah tumbuh dewasa, tetapi di dekat Ibu, aku selalu merasa menjadi anak kecil.</span></button>
+    <button class="word reveal"><span class="w-front">Sebuah harapan</span><span class="w-back">Jika suatu hari aku berhasil, semoga Ibu masih ada di sampingku untuk ikut tersenyum.</span></button>
+    <button class="word reveal"><span class="w-front">Yang jarang terdengar</span><span class="w-back">Aku sayang Ibu. Maaf kalimat sependek ini sering terasa begitu sulit keluar.</span></button>
+  </div>
+</section>
+
+<!-- KADO -->
+<section id="kado">
+  <header class="head reveal"><h2>Satu Kado Rahasia</h2><p>Sentuh kotaknya, Bu</p></header>
+  <div class="gift-stage reveal">
+    <button class="gift" id="gift" aria-label="Buka kotak kado" aria-expanded="false">
+      <span class="rays"></span>
+      <span class="cube"><span class="side front"></span><span class="side right"></span><span class="side left"></span><span class="lidbox"><span class="side top"></span><span class="side lf"></span><span class="side lr"></span><span class="side ll"></span><span class="knot"></span></span></span>
+    </button>
+  </div>
+  <div class="secret" id="secret" hidden>
+    <img class="cut" src="assets/img/ilustrasi-cium.webp" alt="Ilustrasi anak memeluk dan mencium ibu berhijab">
+    <p class="secret-text">“Hadiah ini mungkin sederhana, Bu.<br>Tetapi seluruh cinta yang ada di dalamnya adalah sungguh-sungguh.”</p>
+    <p>Aku belum bisa memberi yang mewah. Yang kupunya hari ini: terima kasih, maaf, dan janji untuk terus belajar menyayangi Ibu dengan lebih baik.</p>
+    <button class="btn" id="hugBtn">Terima Pelukan dari Anakmu</button>
+  </div>
+</section>
+
+<!-- PENUTUP -->
+<section class="finale" id="penutup">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <img class="cut reveal" src="assets/img/ilustrasi-pelukan.webp" alt="Ilustrasi ibu memeluk anaknya" loading="lazy">
+  <blockquote class="final-quote reveal">Jika aku diberi kesempatan untuk memilih kembali siapa yang akan menjadi Ibuku, aku akan tetap memilih Ibu.<br><em>Lagi, dan lagi, di setiap kehidupan.</em></blockquote>
+  <p class="final-day reveal">Selamat Hari Ibu,<br>22 Desember 2026.</p>
+  <p class="final-sign reveal">Dengan cinta yang tak pernah habis,<br><span class="child">anakmu.</span></p>
+  <div class="final-flowers reveal">❀ &nbsp;✿&nbsp; ❀</div>
+  <button class="btn ghost reveal" id="again">Kembali ke awal</button>
+</section>
+</main>
+
+<div id="hug" hidden role="dialog" aria-label="Pelukan untuk Ibu">
+  <div><img src="assets/img/ilustrasi-pelukan.webp" alt=""><p>Sini, Bu. Peluk yang lama.<br>Aku sayang Ibu.</p><button class="btn" id="hugClose">Aku terima, Nak</button></div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
